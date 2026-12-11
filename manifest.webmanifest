@@ -1,9 +1,9 @@
 {
-  "name": "AWS Kebun Gunung Gumitir",
-  "short_name": "AWS Gumitir",
-  "description": "Automatic Weather Station Kebun Gunung Gumitir, PTPN I Regional 5",
+  "name": "SIGAP - Sistem Informasi Gumitir untuk Agroklimat Perkebunan",
+  "short_name": "SIGAP",
+  "description": "Cuaca, cahaya, dan lengas tanah Kebun Gunung Gumitir",
   "lang": "id",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",

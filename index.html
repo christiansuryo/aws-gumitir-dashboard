@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Automatic Weather Station - Kebun Gunung Gumitir</title>
+<title>SIGAP - Sistem Informasi Gumitir untuk Agroklimat Perkebunan</title>
 <meta name="theme-color" content="#FDF6E9">
-<meta name="application-name" content="AWS Gumitir">
+<meta name="application-name" content="SIGAP">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="AWS Gumitir">
+<meta name="apple-mobile-web-app-title" content="SIGAP">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -602,13 +602,63 @@
   .st-date{font-size:11px;}
   .btn-pasang{margin-top:6px; font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:0.04em;
     color:var(--text-card); background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px 10px; cursor:pointer;}
+
+  /* ---------- v4.0: header SIGAP dengan ikon transparan ---------- */
+  :root{ --ikon-opas:0.30; } /* kejelasan ikon di header: 0 (hilang) - 0.6 (jelas) */
+  .hero{position:relative; overflow:hidden; flex-shrink:0; background:#FFF1E2; border-radius:0 0 22px 22px; margin-bottom:6px;}
+  .hero-ikon{position:absolute; right:0; top:0; height:100%; aspect-ratio:1/1; object-fit:cover; opacity:var(--ikon-opas);
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 42%); mask-image:linear-gradient(to right,transparent 0,#000 42%); pointer-events:none;}
+  .hero-isi{position:relative;}
+  .hero .topbar{padding-bottom:4px;}
+  .hero .wordmark{font-size:24px; display:flex; align-items:center; gap:8px;}
+  .hero .verbadge{font-size:11px; background:#fff; color:#A8390A; padding:2px 7px;}
+  .hero .today-date{font-size:11px; line-height:1.7; margin-bottom:0;}
+  .hero .status{font-size:11px;}
+  .hero-sub{padding:0 20px 8px; font-size:11.5px; line-height:1.4; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .hero-sub b{color:#B71C1C; font-weight:600;}
+  .hero .station-pill:not(.active), .hero .tgl-btn:not(.aktif){background:#fff;}
+  .hero .tanggal-bar{padding-bottom:12px;}
+  /* ---------- v4.0: kartu rinci Cahaya matahari & Lengas tanah ---------- */
+  .dcard{padding:0 14px 14px; overflow:hidden; display:flex; flex-direction:column; gap:12px; margin-bottom:9px;}
+  .dc-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 -14px; padding:12px 14px;}
+  .dc-judul{display:flex; align-items:center; gap:8px; font-size:13px; font-weight:600; color:var(--text);}
+  .dc-pill{font-size:11px; font-weight:600; background:#fff; padding:4px 10px; border-radius:20px; white-space:nowrap;}
+  .dc-nilai{font-family:'Fraunces',serif; font-size:38px; font-weight:600; line-height:1.1;}
+  .dc-nilai small{font-family:'IBM Plex Sans',sans-serif; font-size:15px; font-weight:400; color:var(--text-dim);}
+  .dc-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; font-size:11px; color:var(--text-dim);}
+  .dc-grid > div{background:#fff; border-radius:12px; padding:8px 10px;}
+  .dc-grid b{display:block; font-size:16px; font-weight:600; color:var(--text); margin-top:1px;}
+  .dc-foot{font-size:11px; color:var(--text-dim);}
+  .dc-cahaya{background:#FFF8DF; border-color:#F59E0B;} .dc-cahaya .dc-head{background:#FFE9A8;} .dc-cahaya .dc-pill{color:#92400E;} .dc-cahaya .dc-nilai{color:#B45309;}
+  .dc-lengas{background:#E8F5FD; border-color:#0284C7;} .dc-lengas .dc-head{background:#CFE8F8;} .dc-lengas .dc-pill{color:#075985;} .dc-lengas .dc-nilai{color:#0369A1;}
+  .dc-skala{position:relative; padding-top:10px;}
+  .dc-skala .tanda{position:absolute; top:0; width:3px; height:28px; background:var(--text); transform:translateX(-1px);}
+  .dc-skala .bar{display:flex; height:14px; border-radius:8px; overflow:hidden;}
+  .dc-skala .lbl{display:flex; font-size:10px; color:var(--text-dim); margin-top:6px;}
+  .catatan-kebun{background:#2B2117; color:#fff; border-radius:18px; padding:16px; margin-bottom:9px; display:flex; flex-direction:column; gap:6px;}
+  .catatan-kebun .k{font-size:11px; letter-spacing:.08em; color:#FBBF24;}
+  .catatan-kebun .t{font-size:14px; line-height:1.5;}
+  /* ---------- v4.0: Page 2 & 3 tambahan ---------- */
+  .sub-judul{font-size:12px; color:var(--text-dim); margin:-8px 0 10px;}
+  .fokus-card{margin-bottom:8px; padding:11px 14px;}
+  .fokus-card .fj{display:flex; justify-content:space-between; gap:8px; align-items:baseline; font-size:13px; font-weight:600;}
+  .fokus-card .fj span{font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:400; color:var(--text-dim); white-space:nowrap;}
+  .fokus-card .fk{font-size:12px; line-height:1.45; color:var(--text-card); margin-top:3px;}
+  .kal-wrap{overflow-x:auto;}
+  .kal-row{display:grid; grid-template-columns:118px repeat(12,minmax(0,1fr)); gap:2px; align-items:center; margin-bottom:4px; min-width:300px;}
+  .kal-row .nm{font-size:9.5px; line-height:1.2; color:var(--text-card);}
+  .kal-row .bln{font-family:'IBM Plex Mono',monospace; font-size:9px; text-align:center; color:var(--text-dim);}
+  .kal-row .sel{height:14px; border-radius:3px; background:#F3EADA; box-sizing:border-box;}
+  .kal-row .sel.ini{border:2px solid #2B2117;}
 </style>
 </head>
 <body>
+<div class="hero">
+  <img class="hero-ikon" src="data:image/jpeg;base64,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" alt="" aria-hidden="true">
+  <div class="hero-isi">
 <div class="topbar">
   <div>
-    <div class="eyebrow">Automatic Weather Station <span class="verbadge" id="versionBadge">v3.0</span></div>
-    <div class="wordmark">Kebun Gunung <span>Gumitir</span></div>
+    <div class="wordmark">SIGAP <span class="verbadge" id="versionBadge">v4.0</span></div>
   </div>
   <div class="status-block">
     <div class="today-date" id="todayDate">--</div>
@@ -619,6 +669,7 @@
     <button type="button" class="btn-pasang" id="btnPasang" hidden>Pasang aplikasi</button>
   </div>
 </div>
+<div class="hero-sub">Sistem Informasi <b>Gumitir</b> untuk Agroklimat Perkebunan</div>
 <div class="station-switch" id="stationSwitch">
   <!-- diisi JS dari array MODES -->
 </div>
@@ -628,6 +679,8 @@
   <input type="date" id="pilihTanggal">
   <button type="button" class="tgl-btn step" id="btnTglBesok" title="Hari berikutnya">&#8250;</button>
   <button type="button" class="tgl-btn aktif" id="btnHariIni">Real-time</button>
+</div>
+  </div>
 </div>
 <div class="pager" id="pager">
   <!-- PAGE 1: RINGKASAN LENGKAP -->
@@ -785,6 +838,37 @@
           </div>
         </div>
       </div>
+    </div>
+    <div class="card dcard dc-cahaya" id="kartuCahaya" hidden>
+      <div class="dc-head"><div class="dc-judul"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke-linecap="round"/></svg><span id="dcCahayaJudul">Cahaya matahari</span></div><span class="dc-pill" id="dcCahayaPill">--</span></div>
+      <div class="dc-nilai"><span id="dcLux">--</span> <small>lux</small></div>
+      <svg id="dcLuxSpark" viewBox="0 0 320 70" width="100%" role="img" aria-label="Kurva cahaya sejak pagi"></svg>
+      <div class="dc-grid">
+        <div>Puncak hari ini<b id="dcLuxPuncak">--</b></div>
+        <div>Jam cerah<b id="dcLuxJamCerah">--</b></div>
+        <div>Total cahaya<b id="dcLuxTotal">--</b></div>
+        <div>Perkiraan radiasi<b id="dcLuxWm2">--</b></div>
+      </div>
+      <div class="dc-foot" id="dcLuxFoot">--</div>
+    </div>
+    <div class="card dcard dc-lengas" id="kartuLengas" hidden>
+      <div class="dc-head"><div class="dc-judul"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284C7" stroke-width="1.8" aria-hidden="true"><path d="M12 2s5 5.4 5 8.8a5 5 0 0 1-10 0C7 7.4 12 2 12 2z"/><path d="M3 19h18M6 22h2M11 22h2M16 22h2" stroke-linecap="round"/></svg><span id="dcLengasJudul">Lengas tanah</span></div><span class="dc-pill" id="dcLengasPill">--</span></div>
+      <div class="dc-nilai"><span id="dcLengas">--</span> <small>% relatif</small></div>
+      <div class="dc-skala" role="img" id="dcSkala" aria-label="Posisi lengas pada skala Kering, Mulai Kering, Cukup, Basah">
+        <div class="tanda" id="dcTanda" style="left:0%"></div>
+        <div class="bar"><div style="width:20%;background:#EA580C"></div><div style="width:20%;background:#FBBF24"></div><div style="width:30%;background:#38BDF8"></div><div style="width:30%;background:#1D4ED8"></div></div>
+        <div class="lbl"><div style="width:20%">Kering</div><div style="width:20%">Mulai kering</div><div style="width:30%;text-align:center">Cukup</div><div style="width:30%;text-align:right">Basah</div></div>
+      </div>
+      <div class="dc-grid">
+        <div>Perubahan 24 jam<b id="dcLengasD24">--</b></div>
+        <div>Perubahan 7 hari<b id="dcLengasD7">--</b></div>
+        <div>Laju pengeringan<b id="dcLengasLaju">--</b></div>
+        <div>Hari kering beruntun<b id="dcLengasKering">--</b></div>
+      </div>
+      <div class="dc-foot" id="dcLengasFoot">Indeks relatif dari satu titik sensor; ambang status masih sementara.</div>
+    </div>
+    <div class="catatan-kebun" id="catatanKebun"><div class="k">CATATAN KEBUN HARI INI</div><div class="t" id="catatanKebunTeks">--</div></div>
+    <div class="widget-row">
       <div class="card pcard status-widget">
         <div class="pl" style="--pc-bg:#E3EEF3"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="var(--sky)" stroke-width="1.6">
             <path d="M5 12.5a11 11 0 0 1 14 0M7.8 15.8a7 7 0 0 1 8.4 0M10.6 19a3 3 0 0 1 2.8 0" stroke-linecap="round"/>
@@ -825,6 +909,35 @@
       <div class="chart-box"><canvas id="chartRainHarian"></canvas></div>
     </div>
     <div class="note" id="trenNote">Menampilkan data yang tersedia sejak pemasangan sensor.</div>
+    <div id="wadahSensor7" hidden>
+      <div class="page-title" style="margin-top:16px;">Lengas tanah dan cahaya, 7 hari</div>
+      <div class="sub-judul" id="sensor7Sub">--</div>
+      <div class="card chart-card">
+        <div class="card-label">Lengas tanah (garis, %) dan hujan (batang, mm)</div>
+        <div class="chart-box"><canvas id="chartLengas7"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <div class="card-label">Jam cerah per hari</div>
+        <div class="chart-box"><canvas id="chartCahaya7"></canvas></div>
+      </div>
+    </div>
+    <div class="page-title" style="margin-top:16px;" id="fokusJudul">Fokus bulan ini</div>
+    <div class="sub-judul" id="fokusSub">--</div>
+    <div id="fokusDaftar"></div>
+    <div class="page-title" style="margin-top:16px;">Pemicu dari data AWS</div>
+    <div class="sub-judul">Dashboard memberi tanda, keputusan setelah cek lapangan</div>
+    <div class="card fokus-card"><div class="fj">Masa kering dan primordia<span>Bab II</span></div><div class="fk">Hitung bulan di bawah 60 mm. Acuan lahan terbaik 2-3 bulan kering.</div></div>
+    <div class="card fokus-card"><div class="fj">Air saat pembungaan<span>Bab VII</span></div><div class="fk">Kebutuhan ideal irigasi setara 50 mm. Bandingkan dengan hujan terukur.</div></div>
+    <div class="card fokus-card"><div class="fj">Pentil muda<span>Bab VII</span></div><div class="fk">1 bulan setelah mekar belum hujan: siram ulang, mulsa dan bahan organik.</div></div>
+    <div class="card fokus-card"><div class="fj">Penyerbukan<span>Bab I, II</span></div><div class="fk">Tandai hujan pagi dan kelembaban tinggi saat bunga mekar.</div></div>
+    <div class="card fokus-card"><div class="fj">Kutu putih<span>Bab VIII</span></div><div class="fk">Kelembaban siang di bawah 75%: mulai amati. Pukul 12.00 di bawah 70%: waspada.</div></div>
+    <div class="card fokus-card"><div class="fj">Suhu<span>Bab II</span></div><div class="fk">Optimum 22-26 &deg;C. 30-33 &deg;C berbulan-bulan merusak tanaman.</div></div>
+    <div class="page-title" style="margin-top:16px;">Penguat dari penelitian</div>
+    <div class="sub-judul">Sumber luar, bukan Vademecum</div>
+    <div class="card fokus-card"><div class="fj">Bunga perlu jeda kering<span>Alvim 1960</span></div><div class="fk">Hujan atau irigasi memicu bunga hanya bila didahului kekurangan air.</div></div>
+    <div class="card fokus-card"><div class="fj">Pengisian buah<span>Covre 2022</span></div><div class="fk">Pada kopi conilon, irigasi menaikkan bobot kering per buah.</div></div>
+    <div class="card fokus-card"><div class="fj">Waktu mekar<span>Studi USQ</span></div><div class="fk">Di Vietnam, pengaruh suhu dan hujan pada hasil berbeda antara bunga awal dan lambat.</div></div>
+    <div class="note">Vademecum yang dibaca tidak memuat ambang persen lengas tanah. Status Kering sampai Basah masih usulan untuk diuji di lapangan. Sensor cahaya di tempat terbuka tidak mengukur naungan.</div>
   </div>
   <!-- PAGE 3: ANALISA PEMBUNGAAN -->
   <div class="page" id="page-2">
@@ -925,6 +1038,12 @@
         </div>
       </div>
     </div>
+    <div class="page-title" style="margin-top:18px;">Kalender kebun</div>
+    <div class="sub-judul">Jadwal Vademecum Robusta. Kolom bergaris hitam: bulan ini</div>
+    <div class="card"><div class="kal-wrap" id="kalenderKebun"></div></div>
+    <div class="card fokus-card" style="margin-top:9px;"><div class="fj">Urutan kerja<span>Bab VII</span></div><div class="fk">Pangkas lewat panen dan wiwil halus selesai sebelum pemupukan.</div></div>
+    <div class="card fokus-card"><div class="fj">Pelindung<span>Bab VI, VII</span></div><div class="fk">Tokok pada awal musim hujan sebelum memupuk.</div></div>
+    <div class="card fokus-card"><div class="fj">Panen dan bubuk buah<span>Bab VIII</span></div><div class="fk">Rotasi petik 12-15 hari, racutan diikuti lelesan.</div></div>
   </div>
 </div>
 <div class="nav">
@@ -1046,7 +1165,20 @@ const WIND_MAX_KMH = 54; // km/jam (setara 15 m/s)
 // v3.4.0 - Bisa dipasang sebagai aplikasi di HP (PWA): manifest, ikon,
 //        service worker, dan tombol "Pasang aplikasi" di header (muncul
 //        hanya bila browser menawarkan pemasangan).
-const DASHBOARD_VERSION = "3.4.0";
+// v4.0 - SIGAP (Sistem Informasi Gumitir untuk Agroklimat Perkebunan):
+//        * Header baru: nama SIGAP, ikon SIGAP transparan di sisi kanan
+//          (kejelasan diatur --ikon-opas di CSS), subjudul satu baris.
+//        * Page 1: urutan Suhu, RH, Tekanan, ELEV, Curah Hujan, Angin,
+//          kartu rinci Cahaya matahari & Lengas tanah, Catatan kebun,
+//          Status sistem paling bawah. Kartu rinci mengikuti stasiun yang
+//          punya sensor (Kantor Induk di mode AWS Kebun) dan otomatis
+//          tersembunyi bila belum ada data sensor.
+//        * Page 2: grafik lengas+hujan dan jam cerah 7 hari, Fokus bulan,
+//          Pemicu dari data AWS, Penguat dari penelitian.
+//        * Page 3: Kalender kebun (Vademecum Robusta).
+//        Butuh Apps Script v1.24 (field ringkas_sensor + field lux/lengas
+//        di history). Grafik/analisa lama tetap dipakai.
+const DASHBOARD_VERSION = "4.0";
 document.getElementById('versionBadge').textContent = 'v' + DASHBOARD_VERSION;
 document.getElementById('todayDate').textContent =
   new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
@@ -1319,6 +1451,7 @@ function renderDashboard(){
     }
   }
   toggleHistori5Tahun();
+  renderSensorV4();
 }
 function setTxt(id, val){
   const el = document.getElementById(id);
@@ -1478,6 +1611,271 @@ function renderRingkasanDuo(){
       elFw.title = teksFw;
     }
   });
+}
+// ============================================================
+// v4.0: KARTU RINCI CAHAYA & LENGAS, CATATAN KEBUN, FOKUS BULAN, KALENDER
+// Data sensor datang dari Apps Script v1.24 (latest.lux, lux_kategori,
+// lux_wm2, lux_terhalang, lengas_persen, lengas_status, lengas_mv dan
+// ringkas_sensor). Stasiun tanpa sensor mengirim null -> kartu disembunyikan.
+// ============================================================
+function adaNilai(v){ return v !== undefined && v !== null && v !== '' && !isNaN(v); }
+function angkaId(v, d){
+  return Number(v).toLocaleString('id-ID', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+}
+function setHtml(id, h){ const el = document.getElementById(id); if (el) el.innerHTML = h; }
+// stasiun yang kartu sensornya ditampilkan: KI di mode AWS Kebun, selain itu stasiun terpilih
+function kodeSensor(){ return viewMode === 'KEBUN' ? 'KI' : viewMode; }
+function dataSensor(){
+  const e = cacheData[kodeSensor()];
+  return (e && e.data && e.data.latest) ? e.data : null;
+}
+function poinTeks(d){
+  if (!adaNilai(d)) return '--';
+  if (Math.abs(d) < 0.5) return 'stabil';
+  return (d < 0 ? 'turun ' : 'naik ') + angkaId(Math.abs(d), 0) + ' poin';
+}
+// Fallback untuk arsip tanggal (tanpa ringkas_sensor): hitung dari history hari itu
+function ringkasLuxDariHistory(hist, ambang){
+  const baris = (hist || []).filter(h => adaNilai(h.lux) && h.timestamp)
+    .map(h => ({ t: new Date(h.timestamp).getTime(), lux: Number(h.lux), mx: adaNilai(h.lux_maks) ? Number(h.lux_maks) : Number(h.lux) }))
+    .sort((a, b) => a.t - b.t);
+  if (!baris.length) return null;
+  let puncak = 0, menitCerah = 0, kluxMenit = 0;
+  baris.forEach((b, i) => {
+    const sel = i + 1 < baris.length ? Math.min((baris[i + 1].t - b.t) / 60000, 30) : 5;
+    if (b.mx > puncak) puncak = b.mx;
+    if (b.lux >= ambang) menitCerah += sel;
+    kluxMenit += (b.lux / 1000) * sel;
+  });
+  return { puncak: puncak, jam_cerah: menitCerah / 60, klux_jam: kluxMenit / 60, mendung_beruntun: null };
+}
+function gambarSparkCahaya(hist, ambang){
+  const svg = document.getElementById('dcLuxSpark');
+  if (!svg) return;
+  const baris = (hist || []).filter(h => adaNilai(h.lux) && h.timestamp);
+  if (!baris.length) { svg.innerHTML = ''; return; }
+  const hariAkhir = tglKeStr(new Date(baris[baris.length - 1].timestamp));
+  const pts = [];
+  baris.forEach(h => {
+    const d = new Date(h.timestamp);
+    if (tglKeStr(d) !== hariAkhir) return;
+    pts.push({ m: d.getHours() * 60 + d.getMinutes(), v: Number(h.lux) });
+  });
+  if (!pts.length) { svg.innerHTML = ''; return; }
+  const m0 = 5 * 60, m1 = 18 * 60;
+  const puncak = Math.max.apply(null, pts.map(p => p.v));
+  const ymax = Math.max(ambang * 1.25, puncak * 1.1);
+  const X = m => Math.max(0, Math.min(320, (m - m0) / (m1 - m0) * 320));
+  const Y = v => 66 - Math.min(v, ymax) / ymax * 62;
+  const d = pts.filter(p => p.m >= m0 - 60).map((p, i) => (i ? 'L' : 'M') + X(p.m).toFixed(1) + ' ' + Y(p.v).toFixed(1)).join(' ');
+  const akhir = pts[pts.length - 1];
+  svg.innerHTML =
+    '<line x1="0" y1="' + Y(ambang).toFixed(1) + '" x2="320" y2="' + Y(ambang).toFixed(1) + '" stroke="#9A8B72" stroke-dasharray="4 4"/>' +
+    '<path d="' + d + '" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>' +
+    '<circle cx="' + X(akhir.m).toFixed(1) + '" cy="' + Y(akhir.v).toFixed(1) + '" r="4.5" fill="#C2410C"/>' +
+    '<text x="318" y="' + (Y(ambang) - 4).toFixed(1) + '" text-anchor="end" font-size="10" fill="#5E5140">ambang cerah</text>';
+}
+function renderDetailSensor(){
+  const data = dataSensor();
+  const L = data ? data.latest : null;
+  const adaLux = !!(L && adaNilai(L.lux));
+  const adaLengas = !!(L && adaNilai(L.lengas_persen));
+  const kartuC = document.getElementById('kartuCahaya');
+  const kartuL = document.getElementById('kartuLengas');
+  // Kartu SELALU tampil untuk Kantor Induk (stasiun bersensor); stasiun lain hanya bila datanya ada
+  const stasiunSensor = (kodeSensor() === 'KI');
+  kartuC.hidden = !(adaLux || stasiunSensor);
+  kartuL.hidden = !(adaLengas || stasiunSensor);
+  const MENUNGGU = 'Menunggu data sensor: butuh firmware v2.0 di ESP32 dan Apps Script v1.24.';
+  const nama = namaStasiun(kodeSensor());
+  const rs = data && data.ringkas_sensor && !data.ringkas_sensor.error ? data.ringkas_sensor : null;
+  const ambang = (rs && rs.ambang_cerah) || 40000;
+  if (adaLux) {
+    setTxt('dcCahayaJudul', 'Cahaya matahari · ' + nama);
+    setTxt('dcCahayaPill', (L.lux_kategori || '--').toUpperCase());
+    setTxt('dcLux', angkaId(L.lux, 0));
+    const r = (rs && rs.lux && !tanggalDipilih) ? rs.lux : ringkasLuxDariHistory(data.history, ambang);
+    setTxt('dcLuxPuncak', r && adaNilai(r.puncak) ? angkaId(r.puncak, 0) + ' lux' : '--');
+    setTxt('dcLuxJamCerah', r && adaNilai(r.jam_cerah) ? angkaId(r.jam_cerah, 1) + ' jam' : '--');
+    setTxt('dcLuxTotal', r && adaNilai(r.klux_jam) ? angkaId(r.klux_jam, 0) + ' klux·jam' : '--');
+    setTxt('dcLuxWm2', adaNilai(L.lux_wm2) ? '± ' + angkaId(L.lux_wm2, 0) + ' W/m²' : '--');
+    let foot = (r && adaNilai(r.mendung_beruntun)) ? 'Mendung berturut-turut: ' + r.mendung_beruntun + ' hari' : '';
+    if (Number(L.lux) >= 1000 && L.lux_terhalang === true) {
+      foot += (foot ? ' · ' : '') + 'Sensor terkena bayangan pohon sore hari; nilai lebih rendah dari sebenarnya.';
+    }
+    setTxt('dcLuxFoot', foot || 'Lux terkoreksi kubah; radiasi hanya perkiraan kasar.');
+    gambarSparkCahaya(data.history, ambang);
+  } else {
+    setTxt('dcCahayaJudul', 'Cahaya matahari \u00B7 ' + nama);
+    setTxt('dcCahayaPill', 'BELUM ADA DATA');
+    ['dcLux','dcLuxPuncak','dcLuxJamCerah','dcLuxTotal','dcLuxWm2'].forEach(id => setTxt(id, '--'));
+    setTxt('dcLuxFoot', MENUNGGU);
+    gambarSparkCahaya([], ambang);
+  }
+  if (adaLengas) {
+    const p = Number(L.lengas_persen);
+    setTxt('dcLengasJudul', 'Lengas tanah kedalaman ±25 cm · ' + nama);
+    setTxt('dcLengasPill', (L.lengas_status || '--').toUpperCase());
+    setTxt('dcLengas', angkaId(p, 0));
+    document.getElementById('dcTanda').style.left = Math.max(0, Math.min(100, p)) + '%';
+    document.getElementById('dcSkala').setAttribute('aria-label', 'Posisi ' + angkaId(p, 0) + ' persen pada skala Kering, Mulai Kering, Cukup, Basah');
+    const g = (rs && rs.lengas && !tanggalDipilih) ? rs.lengas : null;
+    setTxt('dcLengasD24', g ? poinTeks(g.d24) : '--');
+    setTxt('dcLengasD7', g ? poinTeks(g.d7) : '--');
+    setTxt('dcLengasLaju', g && adaNilai(g.laju) ? (g.laju > 0 ? angkaId(g.laju, 1) + ' poin/hari' : 'tidak mengering') : '--');
+    setTxt('dcLengasKering', g && adaNilai(g.kering_beruntun) ? g.kering_beruntun + ' hari' : '--');
+    setTxt('dcLengasFoot', adaNilai(L.lengas_mv) ? 'Indeks relatif (' + Math.round(L.lengas_mv) + ' mV); ambang status masih sementara.' : 'Indeks relatif; ambang status masih sementara.');
+  } else {
+    setTxt('dcLengasJudul', 'Lengas tanah kedalaman \u00B125 cm \u00B7 ' + nama);
+    setTxt('dcLengasPill', 'BELUM ADA DATA');
+    ['dcLengas','dcLengasD24','dcLengasD7','dcLengasLaju','dcLengasKering'].forEach(id => setTxt(id, '--'));
+    document.getElementById('dcTanda').style.left = '-10%';
+    setTxt('dcLengasFoot', MENUNGGU);
+  }
+}
+
+// ---------- Kalender & fokus bulan (Vademecum Robusta) ----------
+const NAMA_BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+const KALENDER = [
+  ['Primordia bunga (21 Mar - 23 Sep)', [3,4,5,6,7,8,9], '#8B5CF6'],
+  ['Panen', [5,6,7,8], '#EA580C'],
+  ['Petik bubuk', [3,4], '#F59E0B'],
+  ['Racutan', [9,10], '#F59E0B'],
+  ['Pangkas lewat panen', [9,10], '#B45309'],
+  ['Wiwil halus I', [12,1], '#B45309'],
+  ['Wiwil halus II (selektif)', [2,3], '#B45309'],
+  ['Pemupukan', [3,4,10,11], '#0284C7'],
+  ['Rempes naungan gelap', [1,2,3], '#7C3AED'],
+  ['Taksasi buah', [3,4], '#1D4ED8'],
+  ['Irigasi individu bila kemarau panjang', [8,9], '#0369A1']
+];
+// Fokus per bulan: nama, bab Vademecum, bulan aktif, catatan (boleh fungsi bulan), ringkas utk Catatan kebun
+const FOKUS = [
+  { nama: 'Pemupukan', bab: 'Bab IX', bulan: [3,4,10,11],
+    catatan: m => (m >= 10 ? 'Cek realisasi jendela Okt/Nov. Benam pupuk dan tutup.' : 'Jendela Mar/Apr (akhir musim hujan). Dosis menurut rekomendasi Puslit.'),
+    ringkas: m => (m >= 10 ? 'cek realisasi pupuk semester II (Okt/Nov)' : 'jalankan pemupukan jendela Mar/Apr') },
+  { nama: 'Wiwilan', bab: 'Bab VII', bulan: [10,11,12,1,2,3],
+    catatan: m => (m >= 10 && m <= 11) ? 'Wiwil kasar tiap bulan selama musim hujan. Siapkan wiwil halus I (Des-Jan).'
+      : (m === 12 || m === 1) ? 'Wiwil halus I (Des-Jan). Wiwil kasar tetap tiap bulan selama musim hujan.'
+      : 'Wiwil halus II (selektif, Feb-Mar). Selesaikan sebelum pemupukan.',
+    ringkas: m => (m >= 10 && m <= 11) ? 'jalankan wiwil kasar' : 'jalankan wiwil halus' },
+  { nama: 'Gandungan dan drainase', bab: 'Bab VII', bulan: [10,11],
+    catatan: () => 'Gandungan diisi bahan organik. Saluran air dipelihara.', ringkas: () => 'isi gandungan dan rawat saluran air' },
+  { nama: 'Jamur upas', bab: 'Bab VIII', bulan: [10,11,12,1,2,3],
+    catatan: () => 'Amati sejak awal musim hujan, utamakan blok lembab dan gelap.', ringkas: () => 'amati jamur upas' },
+  { nama: 'Panen', bab: 'Bab VIII', bulan: [5,6,7,8],
+    catatan: () => 'Rotasi petik 12-15 hari.', ringkas: () => 'jaga rotasi petik 12-15 hari' },
+  { nama: 'Petik bubuk', bab: 'Bab VIII', bulan: [3,4],
+    catatan: () => 'Petik bubuk Mar-Apr.', ringkas: () => 'lakukan petik bubuk' },
+  { nama: 'Racutan dan lelesan', bab: 'Bab VIII', bulan: [9,10],
+    catatan: () => 'Racutan Sep-Okt, diikuti lelesan.', ringkas: () => 'lakukan racutan dan lelesan' },
+  { nama: 'Pangkas lewat panen', bab: 'Bab VII', bulan: [9,10],
+    catatan: () => 'Pangkas lewat panen Sep-Okt, selesai sebelum pemupukan.', ringkas: () => 'selesaikan pangkas lewat panen' },
+  { nama: 'Taksasi buah', bab: 'Bab VII', bulan: [3,4],
+    catatan: () => 'Taksasi buah 5-6 bulan setelah bunga terakhir (Mar-Apr).', ringkas: () => 'lakukan taksasi buah' },
+  { nama: 'Primordia bunga', bab: 'Bab I, II', bulan: [3,4,5,6,7,8,9],
+    catatan: () => 'Hari pendek 21 Mar - 23 Sep, tanaman butuh sinar.', ringkas: () => 'pantau masa kering untuk primordia' },
+  { nama: 'Irigasi individu', bab: 'Bab VII', bulan: [8,9],
+    catatan: () => 'Siram individu sebelum layu permanen bila kemarau panjang.', ringkas: () => 'siram individu sebelum layu permanen' },
+  { nama: 'Rempes naungan gelap', bab: 'Bab I', bulan: [1,2,3],
+    catatan: () => 'Rempes naungan gelap, dua bulan sebelum hari pendek.', ringkas: () => 'lakukan rempes naungan gelap' }
+];
+function renderFokusBulan(){
+  const t = tanggalDipilih ? new Date(tanggalDipilih + 'T12:00:00') : new Date();
+  const m = t.getMonth() + 1;
+  const vegetatif = !(m > 3 && m < 9) && !(m === 3 && t.getDate() >= 21) && !(m === 9 && t.getDate() <= 23);
+  setTxt('fokusJudul', 'Fokus ' + NAMA_BULAN[m - 1].toLowerCase());
+  setTxt('fokusSub', (vegetatif ? 'Fase vegetatif (23 Sep - 21 Mar)' : 'Fase primordia bunga (21 Mar - 23 Sep)') + ', menurut Vademecum Robusta');
+  const aktif = FOKUS.filter(f => f.bulan.includes(m));
+  setHtml('fokusDaftar', aktif.map(f =>
+    '<div class="card fokus-card"><div class="fj">' + f.nama + '<span>' + f.bab + '</span></div><div class="fk">' + f.catatan(m) + '</div></div>'
+  ).join('') || '<div class="note">Tidak ada pekerjaan utama terjadwal bulan ini.</div>');
+}
+function renderKalenderKebun(){
+  const m = new Date().getMonth() + 1;
+  const huruf = ['J','F','M','A','M','J','J','A','S','O','N','D'];
+  let h = '<div class="kal-row"><div></div>' + huruf.map(x => '<div class="bln">' + x + '</div>').join('') + '</div>';
+  KALENDER.forEach(([nama, on, warna]) => {
+    h += '<div class="kal-row"><div class="nm">' + nama + '</div>' +
+      Array.from({ length: 12 }, (_, i) => '<div class="sel' + (i + 1 === m ? ' ini' : '') + '"' +
+        (on.includes(i + 1) ? ' style="background:' + warna + '"' : '') + '></div>').join('') + '</div>';
+  });
+  setHtml('kalenderKebun', h);
+}
+function renderCatatanKebun(){
+  const data = dataSensor();
+  const L = data ? data.latest : null;
+  const t = tanggalDipilih ? new Date(tanggalDipilih + 'T12:00:00') : new Date();
+  const m = t.getMonth() + 1;
+  const kalimat = [];
+  if (L && adaNilai(L.lengas_persen) && L.lengas_status) {
+    const st = L.lengas_status;
+    if (st === 'Basah') kalimat.push('Lengas basah. Tunda pemupukan bila hujan masih deras dan periksa drainase.');
+    else if (st === 'Cukup') kalimat.push('Lengas cukup.');
+    else if (st === 'Mulai Kering') kalimat.push('Lengas mulai kering. Pantau beberapa hari ke depan dan pertimbangkan mulsa.');
+    else kalimat.push('Lengas kering. Tunda pemupukan, prioritaskan mulsa dan periksa daun serta buah.');
+  }
+  const tugas = FOKUS.filter(f => f.bulan.includes(m)).slice(0, 3).map(f => f.ringkas(m));
+  if (tugas.length) {
+    const teks = tugas.length === 1 ? tugas[0] : tugas.slice(0, -1).join(', ') + ', dan ' + tugas[tugas.length - 1];
+    kalimat.push(teks.charAt(0).toUpperCase() + teks.slice(1) + '.');
+  }
+  if (L && adaNilai(L.kelembaban) && adaNilai(L.suhu) && new Date(L.timestamp).getHours() >= 11 && new Date(L.timestamp).getHours() <= 14 && Number(L.kelembaban) < 70) {
+    kalimat.push('RH siang di bawah 70%: waspadai kutu putih.');
+  }
+  setTxt('catatanKebunTeks', kalimat.join(' ') || 'Belum ada catatan untuk hari ini.');
+}
+// Grafik 7 hari (Page 2): lengas (garis) + hujan (batang), dan jam cerah per hari
+const chart7 = {};
+function gambarChartSensor7(){
+  const wadah = document.getElementById('wadahSensor7');
+  const data = dataSensor();
+  const rs = data && data.ringkas_sensor && !data.ringkas_sensor.error ? data.ringkas_sensor : null;
+  const hari = rs && rs.hari ? rs.hari.slice(-7) : [];
+  const ada = !tanggalDipilih && hari.some(h => h.lengas_rata !== null || h.jam_cerah !== null);
+  ['chartLengas7', 'chartCahaya7'].forEach(id => { if (!ada && chart7[id]) { chart7[id].destroy(); chart7[id] = null; } });
+  wadah.hidden = !(ada || (kodeSensor() === 'KI' && !tanggalDipilih));
+  if (!ada) { setTxt('sensor7Sub', 'Belum ada data sensor. Grafik terisi setelah firmware v2.0 dan Apps Script v1.24 aktif.'); return; }
+  const labels = hari.map(h => h.tanggal.slice(8, 10) + '/' + h.tanggal.slice(5, 7));
+  setTxt('sensor7Sub', namaStasiun(kodeSensor()) + ', ' + tanggalPendek(hari[0].tanggal) + ' - ' + tanggalPendek(hari[hari.length - 1].tanggal));
+  const hujan = {};
+  ((data.harian) || []).forEach(x => { hujan[tglKeStr(new Date(x.tanggal))] = Number(x.curah_hujan) || 0; });
+  const tick = { color: '#8A7A63', font: { family: 'IBM Plex Mono', size: 9 } };
+  const grid = { color: 'rgba(43,33,23,0.06)' };
+  const dasar = { responsive: true, maintainAspectRatio: false, animation: false,
+    plugins: { legend: { display: true, labels: { boxWidth: 10, color: '#5E5140', font: { family: 'IBM Plex Mono', size: 9 } } } } };
+  if (chart7.chartLengas7) chart7.chartLengas7.destroy();
+  chart7.chartLengas7 = new Chart(document.getElementById('chartLengas7').getContext('2d'), {
+    data: { labels: labels, datasets: [
+      { type: 'line', label: 'Lengas (%)', data: hari.map(h => h.lengas_rata), borderColor: '#0284C7', backgroundColor: '#0284C7',
+        yAxisID: 'y', tension: 0.3, spanGaps: true, pointRadius: 3, borderWidth: 2.5, order: 1 },
+      { type: 'bar', label: 'Hujan (mm)', data: hari.map(h => (h.tanggal in hujan) ? hujan[h.tanggal] : null),
+        backgroundColor: 'rgba(46,156,202,0.35)', borderRadius: 4, yAxisID: 'y2', order: 2 }
+    ] },
+    options: Object.assign({}, dasar, { scales: {
+      x: { grid: { display: false }, ticks: tick },
+      y: { min: 0, max: 100, grid: grid, ticks: tick },
+      y2: { position: 'right', min: 0, grid: { display: false }, ticks: tick }
+    } })
+  });
+  if (chart7.chartCahaya7) chart7.chartCahaya7.destroy();
+  chart7.chartCahaya7 = new Chart(document.getElementById('chartCahaya7').getContext('2d'), {
+    type: 'bar',
+    data: { labels: labels, datasets: [
+      { label: 'Jam cerah', data: hari.map(h => h.jam_cerah), backgroundColor: '#F59E0B', borderRadius: 4 }
+    ] },
+    options: Object.assign({}, dasar, { plugins: { legend: { display: false } }, scales: {
+      x: { grid: { display: false }, ticks: tick },
+      y: { min: 0, grid: grid, ticks: tick }
+    } })
+  });
+}
+function renderSensorV4(){
+  if (!document.getElementById('kalenderKebun').children.length) renderKalenderKebun();
+  renderDetailSensor();
+  renderCatatanKebun();
+  renderFokusBulan();
+  gambarChartSensor7();
 }
 function setDuoKosong(kode){
   ['tempNow','humNow','presNow','altNow','rainNow','rainPagi','rainSiang','rainMalam','windSpeedNow','statusWaktu','statusFirmware'].forEach(pref => {
@@ -1921,7 +2319,7 @@ async function pilihTanggal(str){
     adaYangBerhasil = true;
     if (!d.latest) return; // stasiun merespons tapi tidak ada data di hari itu
     const live = cacheLive[kode] && cacheLive[kode].data;
-    cacheArsip[kode] = { data: { latest: d.latest, history: d.history || [], harian: live ? (live.harian || []) : [] }, dariServer: true };
+    cacheArsip[kode] = { data: { latest: d.latest, history: d.history || [], harian: live ? (live.harian || []) : [], ringkas_sensor: null }, dariServer: true };
   });
   cacheData = cacheArsip;
   renderDashboard();
